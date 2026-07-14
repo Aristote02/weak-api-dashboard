@@ -5,12 +5,14 @@ on:
     branches: [main, develop, 'feature/**']
     paths:
       - 'src/Services/DataIngestor/**'
+      - 'src/Shared/Contracts/**'
       - 'src/Infrastructure/docker/DataIngestor/**'
       - '.github/workflows/ingestor.yml'
   pull_request:
     branches: [main, develop]
     paths:
       - 'src/Services/DataIngestor/**'
+      - 'src/Shared/Contracts/**'
       - 'src/Infrastructure/docker/DataIngestor/**'
       - '.github/workflows/ingestor.yml'
   workflow_dispatch:
