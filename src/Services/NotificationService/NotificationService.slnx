@@ -1,5 +1,6 @@
 <Solution>
-  <Project Path="NotificationService.BusinessLogic/NotificationService.BusinessLogic.csproj" Id="b48fcc1d-c5cb-404b-a53f-7f39293d0ed0" />
-  <Project Path="NotificationService.Api/NotificationService.Api.csproj" Id="412e5034-10c8-4fa3-9fea-276358dccd84" />
+  <Project Path="../../Shared/Contracts/Shared.Contracts.csproj" />
+  <Project Path="NotificationService.BusinessLogic/NotificationService.BusinessLogic.csproj" />
+  <Project Path="NotificationService.Api/NotificationService.Api.csproj" />
   <Project Path="NotificationService.Tests/NotificationService.Tests.csproj" />
 </Solution>

@@ -24,7 +24,7 @@ public class ArchitectureTests
     }
 
     [Theory]
-    [InlineData("NotificationService.BusinessLogic", new string[0])]
+    [InlineData("NotificationService.BusinessLogic", new[] { "Shared.Contracts" })]
     [InlineData("NotificationService.Api", new[] { "NotificationService.BusinessLogic" })]
     public void Project_Should_Have_Expected_References(string projectName, string[] expectedReferences)
     {
@@ -42,7 +42,7 @@ public class ArchitectureTests
             .Where(element => element.Name.LocalName == "ProjectReference")
             .Select(element => element.Attribute("Include")?.Value)
             .Where(value => value is not null)
-            .Select(value => Path.GetFileName(Path.GetDirectoryName(value!.Replace('\\', '/'))!))
+            .Select(value => Path.GetFileNameWithoutExtension(value!.Replace('\\', '/')))
             .OrderBy(value => value)
             .ToArray()!;
     }

@@ -28,6 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\Contracts\Shared.Contracts.csproj" />
     <ProjectReference Include="..\NotificationService.Api\NotificationService.Api.csproj" />
     <ProjectReference Include="..\NotificationService.BusinessLogic\NotificationService.BusinessLogic.csproj" />
   </ItemGroup>
