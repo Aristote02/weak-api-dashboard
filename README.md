@@ -114,6 +114,7 @@ Infrastructure (Weak API, Postgres, RabbitMQ, Prometheus/Grafana)
   ```
 
   Use the same credentials as in your `.env`. In Docker Compose, connection strings are injected automatically.
+  Use the same RabbitMQ user/password as in your `.env` (`RABBITMQ_DEFAULT_USER` / `RABBITMQ_DEFAULT_PASS`). In Docker Compose, `CONNECTIONSTRINGS__RABBITMQ` is injected automatically.
 - A **Gitleaks** workflow (`.github/workflows/secret-scan.yml`) scans every push and PR.
 
 ## Layer dependencies

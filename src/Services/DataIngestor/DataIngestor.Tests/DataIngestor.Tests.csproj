@@ -28,6 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\Contracts\Shared.Contracts.csproj" />
     <ProjectReference Include="..\DataIngestor.Api\DataIngestor.Api.csproj" />
     <ProjectReference Include="..\DataIngestor.Application\DataIngestor.Application.csproj" />
     <ProjectReference Include="..\DataIngestor.Domain\DataIngestor.Domain.csproj" />
