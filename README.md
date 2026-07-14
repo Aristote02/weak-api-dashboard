@@ -98,6 +98,15 @@ Infrastructure (Weak API, Postgres, RabbitMQ, Prometheus/Grafana)
 - **Never commit** `.env`, `appsettings.Local.json`, certificates, or API keys.
 - Copy `.env.example` → `.env` and set your local values before `docker compose up`.
 - For .NET services, use **User Secrets** locally (`dotnet user-secrets`) or environment variables in Docker/CI.
+- Running **Data Processor** with `dotnet run` (outside Docker):
+
+  ```bash
+  cd src/Services/DataProcessor/DataProcessor.Api
+  dotnet user-secrets set "ConnectionStrings:Postgres" "Host=localhost;Port=5432;Database=weakapi;Username=weakapi;Password=YOUR_PASSWORD"
+  dotnet user-secrets set "ConnectionStrings:RabbitMq" "amqp://weakapi:YOUR_PASSWORD@localhost:5672/"
+  ```
+
+  Use the same credentials as in your `.env`. In Docker Compose, connection strings are injected automatically.
 - A **Gitleaks** workflow (`.github/workflows/secret-scan.yml`) scans every push and PR.
 
 ## Layer dependencies
