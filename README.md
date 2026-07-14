@@ -120,6 +120,13 @@ Infrastructure (Weak API, Postgres, RabbitMQ, Prometheus/Grafana)
   dotnet user-secrets set "ConnectionStrings:Postgres" "Host=localhost;Port=5432;Database=weakapi;Username=weakapi;Password=YOUR_PASSWORD"
   ```
 
+- Running **Notification Service** with `dotnet run` (outside Docker):
+
+  ```bash
+  cd src/Services/NotificationService/NotificationService.Api
+  dotnet user-secrets set "ConnectionStrings:RabbitMq" "amqp://weakapi:YOUR_PASSWORD@localhost:5672/"
+  ```
+
   Use the same credentials as in your `.env`. In Docker Compose, connection strings are injected automatically.
 - A **Gitleaks** workflow (`.github/workflows/secret-scan.yml`) scans every push and PR.
 

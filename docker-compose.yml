@@ -160,6 +160,8 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__RabbitMq: ${CONNECTIONSTRINGS__RABBITMQ}
+      Notification__Enabled: ${NOTIFICATION__ENABLED:-true}
+      Notification__PrefetchCount: ${NOTIFICATION__PREFETCH_COUNT:-10}
     ports:
       - "5004:8080"
     depends_on:
