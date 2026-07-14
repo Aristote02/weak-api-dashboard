@@ -96,7 +96,7 @@ public class ArchitectureTests
             .Where(element => element.Name.LocalName == "ProjectReference")
             .Select(element => element.Attribute("Include")?.Value)
             .Where(value => value is not null)
-            .Select(value => Path.GetFileName(Path.GetDirectoryName(value!.Replace('\\', '/'))!))
+            .Select(value => Path.GetFileNameWithoutExtension(value!.Replace('\\', '/')))
             .OrderBy(value => value)
             .ToArray()!;
     }
