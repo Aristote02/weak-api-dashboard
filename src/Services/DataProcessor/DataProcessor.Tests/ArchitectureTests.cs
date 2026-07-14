@@ -72,8 +72,8 @@ public class ArchitectureTests
 
     [Theory]
     [InlineData("DataProcessor.Domain", new string[0])]
-    [InlineData("DataProcessor.Application", new[] { "DataProcessor.Domain" })]
-    [InlineData("DataProcessor.Infrastructure", new[] { "DataProcessor.Application", "DataProcessor.Domain" })]
+    [InlineData("DataProcessor.Application", new[] { "DataProcessor.Domain", "Shared.Contracts" })]
+    [InlineData("DataProcessor.Infrastructure", new[] { "DataProcessor.Application", "DataProcessor.Domain", "Shared.Contracts" })]
     [InlineData("DataProcessor.Api", new[] { "DataProcessor.Application", "DataProcessor.Infrastructure" })]
     public void Project_Should_Have_Expected_References(string projectName, string[] expectedReferences)
     {
@@ -91,7 +91,7 @@ public class ArchitectureTests
             .Where(element => element.Name.LocalName == "ProjectReference")
             .Select(element => element.Attribute("Include")?.Value)
             .Where(value => value is not null)
-            .Select(value => Path.GetFileName(Path.GetDirectoryName(value!.Replace('\\', '/'))!))
+            .Select(value => Path.GetFileNameWithoutExtension(value!.Replace('\\', '/')))
             .OrderBy(value => value)
             .ToArray()!;
     }
