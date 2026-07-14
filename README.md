@@ -113,8 +113,14 @@ Infrastructure (Weak API, Postgres, RabbitMQ, Prometheus/Grafana)
   dotnet user-secrets set "ConnectionStrings:RabbitMq" "amqp://weakapi:YOUR_PASSWORD@localhost:5672/"
   ```
 
+- Running **GraphQL Gateway** with `dotnet run` (outside Docker):
+
+  ```bash
+  cd src/Services/GraphQLGateway/GraphQLGateway.API
+  dotnet user-secrets set "ConnectionStrings:Postgres" "Host=localhost;Port=5432;Database=weakapi;Username=weakapi;Password=YOUR_PASSWORD"
+  ```
+
   Use the same credentials as in your `.env`. In Docker Compose, connection strings are injected automatically.
-  Use the same RabbitMQ user/password as in your `.env` (`RABBITMQ_DEFAULT_USER` / `RABBITMQ_DEFAULT_PASS`). In Docker Compose, `CONNECTIONSTRINGS__RABBITMQ` is injected automatically.
 - A **Gitleaks** workflow (`.github/workflows/secret-scan.yml`) scans every push and PR.
 
 ## Layer dependencies
