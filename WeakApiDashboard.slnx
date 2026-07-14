@@ -1,0 +1,44 @@
+<Solution>
+  <Folder Name="/.github/" />
+  <Folder Name="/src/" />
+  <Folder Name="/src/Frontend/">
+    <File Path="src/Frontend/package.json" />
+    <File Path="src/Frontend/angular.json" />
+    <File Path="src/Frontend/README.md" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <File Path="src/Infrastructure/README.md" />
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/Contracts/Shared.Contracts.csproj" />
+    <File Path="src/Shared/README.md" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/DataIngestor/">
+    <Project Path="src/Services/DataIngestor/DataIngestor.Api/DataIngestor.Api.csproj" Id="7497d063-abae-4939-9602-673fb2571acf" />
+    <Project Path="src/Services/DataIngestor/DataIngestor.Application/DataIngestor.Application.csproj" Id="4ad0397a-054f-4387-8d24-064772135047" />
+    <Project Path="src/Services/DataIngestor/DataIngestor.Domain/DataIngestor.Domain.csproj" Id="dab58535-4dcb-4e03-baf1-3e84a0e3b336" />
+    <Project Path="src/Services/DataIngestor/DataIngestor.Infrastructure/DataIngestor.Infrastructure.csproj" Id="74fd52d2-c5e2-4eef-aaf5-735ef869342a" />
+    <Project Path="src/Services/DataIngestor/DataIngestor.Tests/DataIngestor.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/DataProcessor/">
+    <Project Path="src/Services/DataProcessor/DataProcessor.Api/DataProcessor.Api.csproj" Id="f124b5c4-91ac-4d36-8695-820c09331c48" />
+    <Project Path="src/Services/DataProcessor/DataProcessor.Application/DataProcessor.Application.csproj" Id="4665f199-8074-48ba-967a-36eb7d0a9e0d" />
+    <Project Path="src/Services/DataProcessor/DataProcessor.Domain/DataProcessor.Domain.csproj" Id="62507615-fd59-4306-a2cd-86c8d79bd488" />
+    <Project Path="src/Services/DataProcessor/DataProcessor.Infrastructure/DataProcessor.Infrastructure.csproj" Id="fb1a577e-6269-46eb-ad57-8023879e5640" />
+    <Project Path="src/Services/DataProcessor/DataProcessor.Tests/DataProcessor.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/GraphQLGateway/">
+    <Project Path="src/Services/GraphQLGateway/GraphQLGateway.API/GraphQLGateway.API.csproj" Id="a5fda3ff-ba20-499f-ba8a-96cf6ed38ada" />
+    <Project Path="src/Services/GraphQLGateway/GraphQLGateway.Application/GraphQLGateway.Application.csproj" Id="237644de-8624-4fe7-90bf-ba1fdbc54182" />
+    <Project Path="src/Services/GraphQLGateway/GraphQLGateway.Domain/GraphQLGateway.Domain.csproj" Id="63b2c868-8384-413e-926d-a01b772e5c07" />
+    <Project Path="src/Services/GraphQLGateway/GraphQLGateway.Infrastructure/GraphQLGateway.Infrastructure.csproj" Id="f08573cd-0028-46c8-bf74-97117a8ac861" />
+    <Project Path="src/Services/GraphQLGateway/GraphQLGateway.Tests/GraphQLGateway.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/NotificationService/">
+    <Project Path="src/Services/NotificationService/NotificationService.Api/NotificationService.Api.csproj" Id="412e5034-10c8-4fa3-9fea-276358dccd84" />
+    <Project Path="src/Services/NotificationService/NotificationService.BusinessLogic/NotificationService.BusinessLogic.csproj" Id="b48fcc1d-c5cb-404b-a53f-7f39293d0ed0" />
+    <Project Path="src/Services/NotificationService/NotificationService.Tests/NotificationService.Tests.csproj" />
+  </Folder>
+</Solution>

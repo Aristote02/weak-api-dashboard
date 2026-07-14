@@ -1,0 +1,12 @@
+title = "Weak API Dashboard gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow known local-dev placeholders in example files"
+paths = [
+  '''\.env\.example$''',
+  '''README\.md$''',
+  '''src/Infrastructure/README\.md$''',
+]

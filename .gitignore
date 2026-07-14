@@ -7,6 +7,12 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/Dotnet.gitignore
 
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+
 # Build results
 [Dd]ebug/
 [Dd]ebugPublic/
@@ -22,6 +28,7 @@ bld/
 [Oo]bj/
 [Ll]og/
 [Ll]ogs/
+*.csproj.user
 
 # .NET Core
 project.lock.json
@@ -36,8 +43,16 @@ ScaffoldingReadMe.txt
 # NuGet Symbol Packages
 *.snupkg
 
-# dotenv environment variables file
+# dotenv / secrets — never commit real credentials
 .env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+secrets.json
+**/appsettings.Local.json
+**/appsettings.*.local.json
 
 # Others
 ~$*
@@ -55,3 +70,14 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log*
+
+# Docker / local overrides
+docker-compose.override.yml
+*.log

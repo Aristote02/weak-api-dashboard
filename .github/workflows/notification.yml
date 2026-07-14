@@ -1,0 +1,71 @@
+name: Notification Service
+
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+    paths:
+      - 'src/Services/NotificationService/**'
+      - 'src/Infrastructure/docker/NotificationService/**'
+      - '.github/workflows/notification.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'src/Services/NotificationService/**'
+      - 'src/Infrastructure/docker/NotificationService/**'
+      - '.github/workflows/notification.yml'
+  workflow_dispatch:
+
+env:
+  SERVICE_PATH: src/Services/NotificationService
+  API_PROJECT: src/Services/NotificationService/NotificationService.Api/NotificationService.Api.csproj
+  TEST_PROJECT: src/Services/NotificationService/NotificationService.Tests/NotificationService.Tests.csproj
+  DOCKERFILE: src/Infrastructure/docker/NotificationService/Dockerfile
+  IMAGE_NAME: notification-service
+
+jobs:
+  build-test-lint:
+    name: Build, test & lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: |
+          dotnet restore ${{ env.API_PROJECT }}
+          dotnet restore ${{ env.TEST_PROJECT }}
+
+      - name: Lint (format verify)
+        run: dotnet format ${{ env.API_PROJECT }} --verify-no-changes
+
+      - name: Build
+        run: dotnet build ${{ env.API_PROJECT }} --configuration Release --no-restore
+
+      - name: Unit & architecture tests
+        run: dotnet test ${{ env.TEST_PROJECT }} --configuration Debug --verbosity normal
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    needs: build-test-lint
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ env.DOCKERFILE }}
+          push: false
+          tags: ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

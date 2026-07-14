@@ -1,0 +1,47 @@
+{
+  "exchanges": [
+    {
+      "name": "meter.readings",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "meter.readings.persist",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "meter.readings.notify",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "meter.readings",
+      "vhost": "/",
+      "destination": "meter.readings.persist",
+      "destination_type": "queue",
+      "routing_key": "reading.#",
+      "arguments": {}
+    },
+    {
+      "source": "meter.readings",
+      "vhost": "/",
+      "destination": "meter.readings.notify",
+      "destination_type": "queue",
+      "routing_key": "reading.#",
+      "arguments": {}
+    }
+  ]
+}

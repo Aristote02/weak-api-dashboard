@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: Weak API Dashboard
+    orgId: 1
+    folder: Weak API
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

@@ -1,1 +1,142 @@
-# weak-api-dashboard
+# Weak API Dashboard
+
+Microservices dashboard that consumes an unstable external API, processes data via a message queue, and exposes it through GraphQL with real-time SignalR notifications.
+
+## Architecture
+
+| Service | Responsibility |
+|---|---|
+| **Data Ingestor** | Fetches data from the unstable API and publishes to the queue |
+| **Data Processor** | Consumes queue messages and persists them to the database |
+| **GraphQL Gateway** | Strongly-typed GraphQL API with filtering, pagination, and aggregations |
+| **Notification Service** | Real-time updates to clients via SignalR/WebSockets |
+| **Frontend** | Angular 22 dashboard (charts, latest values, aggregations) |
+
+## Repository layout
+
+```
+├── docker-compose.yml
+├── WeakApiDashboard.slnx
+├── src/
+│   ├── Services/
+│   │   ├── DataIngestor/           # Clean Architecture (.NET)
+│   │   ├── DataProcessor/          # Clean Architecture (.NET)
+│   │   ├── GraphQLGateway/         # Clean Architecture (.NET)
+│   │   └── NotificationService/    # N-Layer (.NET)
+│   ├── Frontend/                   # Angular 22 (local dev; not in compose yet)
+│   ├── Shared/
+│   │   ├── Contracts/              # Shared message contracts (RabbitMQ events)
+│   │   ├── BuildingBlocks/
+│   │   └── SharedKernel/
+│   └── Infrastructure/
+│       ├── docker/                 # Per-service folders (DataIngestor/Dockerfile, …)
+│       ├── postgres/               # DB init scripts
+│       ├── rabbitmq/               # Broker config + queue definitions
+│       ├── prometheus/             # Metrics scrape config
+│       └── grafana/                # Dashboards + provisioning
+├── docs/
+└── .github/workflows/              # One pipeline per service + frontend
+    ├── frontend.yml
+    ├── ingestor.yml
+    ├── processor.yml
+    ├── graphql.yml
+    └── notification.yml
+    └── secret-scan.yml
+```
+
+## Prerequisites
+
+- .NET 10 SDK
+- Docker / Docker Compose
+- Node.js 24+ (for the Angular frontend)
+
+## Getting started
+
+```bash
+# Copy environment template and set local credentials (never commit .env)
+cp .env.example .env
+
+# Restore and build all .NET services
+dotnet restore WeakApiDashboard.slnx
+dotnet build WeakApiDashboard.slnx
+
+# Run the Angular frontend locally (not in docker-compose yet)
+cd src/Frontend
+npm install
+npm start
+
+# Run backend + infrastructure (reads variables from .env)
+docker compose up --build
+```
+
+## Recommended implementation order
+
+Build and verify incrementally — each stage should be a working milestone:
+
+```
+Infrastructure (Weak API, Postgres, RabbitMQ, Prometheus/Grafana)
+    → Data Ingestor → RabbitMQ
+    → Data Processor → Postgres
+    → GraphQL Gateway
+    → Notification Service
+    → Angular frontend (wire into compose last)
+```
+
+## Secrets & configuration
+
+- **Never commit** `.env`, `appsettings.Local.json`, certificates, or API keys.
+- Copy `.env.example` → `.env` and set your local values before `docker compose up`.
+- For .NET services, use **User Secrets** locally (`dotnet user-secrets`) or environment variables in Docker/CI.
+- A **Gitleaks** workflow (`.github/workflows/secret-scan.yml`) scans every push and PR.
+
+## Layer dependencies
+
+Clean Architecture microservices follow:
+
+```
+Api → Application, Infrastructure
+Infrastructure → Application, Domain
+Application → Domain
+Domain → (none)
+```
+
+Notification Service (N-Layer):
+
+```
+Api → BusinessLogic
+BusinessLogic → (none)
+```
+
+**ArchUnitNET** architecture tests in each `*.Tests` project enforce these rules in CI.
+
+## CI/CD
+
+Each microservice and the frontend has a dedicated GitHub Actions workflow under `.github/workflows/`.
+Path filters ensure only the changed project's pipeline runs (build, lint, unit + architecture tests, Docker image).
+
+| Workflow | Purpose |
+|---|---|
+| `ingestor.yml` / `processor.yml` / `graphql.yml` / `notification.yml` | Per-service build, tests, Docker |
+| `frontend.yml` | Angular lint, test, build, Docker |
+| `secret-scan.yml` | Gitleaks secret detection |
+
+## Local ports
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:4200 (`npm start` — not in compose yet) |
+| GraphQL Gateway | http://localhost:5003 |
+| Notification Service | http://localhost:5004 |
+| Data Ingestor | http://localhost:5001 |
+| Data Processor | http://localhost:5002 |
+| WeakApp (unstable API) | http://localhost:8080 |
+| Postgres | localhost:5432 |
+| RabbitMQ management | http://localhost:15672 |
+| Prometheus | http://localhost:9090 |
+| Grafana | http://localhost:3000 |
+
+Credentials are defined in your local `.env` file (see `.env.example`).
+
+## Unstable external API
+
+See [nantonov/WeakApp](https://github.com/nantonov/WeakApp). Set `WEAK_API_KEY` in `.env` (the public WeakApp demo uses header `X-Api-Key`).
