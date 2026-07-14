@@ -98,6 +98,13 @@ Infrastructure (Weak API, Postgres, RabbitMQ, Prometheus/Grafana)
 - **Never commit** `.env`, `appsettings.Local.json`, certificates, or API keys.
 - Copy `.env.example` → `.env` and set your local values before `docker compose up`.
 - For .NET services, use **User Secrets** locally (`dotnet user-secrets`) or environment variables in Docker/CI.
+- Running **Data Ingestor** with `dotnet run` (outside Docker) against local RabbitMQ:
+
+  ```bash
+  cd src/Services/DataIngestor/DataIngestor.Api
+  dotnet user-secrets set "ConnectionStrings:RabbitMq" "amqp://weakapi:YOUR_PASSWORD@localhost:5672/"
+  ```
+
 - Running **Data Processor** with `dotnet run` (outside Docker):
 
   ```bash
