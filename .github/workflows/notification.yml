@@ -5,12 +5,14 @@ on:
     branches: [main, develop, 'feature/**']
     paths:
       - 'src/Services/NotificationService/**'
+      - 'src/Shared/Contracts/**'
       - 'src/Infrastructure/docker/NotificationService/**'
       - '.github/workflows/notification.yml'
   pull_request:
     branches: [main, develop]
     paths:
       - 'src/Services/NotificationService/**'
+      - 'src/Shared/Contracts/**'
       - 'src/Infrastructure/docker/NotificationService/**'
       - '.github/workflows/notification.yml'
   workflow_dispatch:
