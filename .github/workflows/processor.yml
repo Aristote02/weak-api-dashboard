@@ -5,12 +5,14 @@ on:
     branches: [main, develop, 'feature/**']
     paths:
       - 'src/Services/DataProcessor/**'
+      - 'src/Shared/Contracts/**'
       - 'src/Infrastructure/docker/DataProcessor/**'
       - '.github/workflows/processor.yml'
   pull_request:
     branches: [main, develop]
     paths:
       - 'src/Services/DataProcessor/**'
+      - 'src/Shared/Contracts/**'
       - 'src/Infrastructure/docker/DataProcessor/**'
       - '.github/workflows/processor.yml'
   workflow_dispatch:

@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="../../Shared/Contracts/Shared.Contracts.csproj" />
   <Project Path="DataProcessor.Domain/DataProcessor.Domain.csproj" Id="62507615-fd59-4306-a2cd-86c8d79bd488" />
   <Project Path="DataProcessor.Application/DataProcessor.Application.csproj" Id="4665f199-8074-48ba-967a-36eb7d0a9e0d" />
   <Project Path="DataProcessor.Infrastructure/DataProcessor.Infrastructure.csproj" Id="fb1a577e-6269-46eb-ad57-8023879e5640" />

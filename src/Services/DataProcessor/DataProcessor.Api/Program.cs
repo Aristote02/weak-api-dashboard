@@ -1,19 +1,42 @@
+using DataProcessor.Api.Configuration;
+using DataProcessor.Api.Extensions;
+using DataProcessor.Application.DI;
+using DataProcessor.Domain.Options;
+using DataProcessor.Infrastructure;
+using DataProcessor.Infrastructure.Data;
+using FastEndpoints;
+
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
-builder.Services.AddOpenApi();
-builder.Services.AddHealthChecks();
+var services = builder.Services;
+var configuration = builder.Configuration;
+
+services.AddOptionsWithBaseValidationOnStart<ConnectionStringsOptions>(configuration, options => options.Postgres, options => options.RabbitMq);
+services.AddOptionsWithBaseValidationOnStart<ProcessingOptions>(configuration);
+
+services.Configure<HostOptions>(options =>
+{
+    options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore;
+});
+
+services.AddHealthChecks()
+    .AddDbContextCheck<ProcessorDbContext>();
+
+services.AddProblemDetails();
+services.AddExceptionHandler<GlobalExceptionHandler>();
+services.AddFastEndpoints();
+services.AddInfrastructure(configuration);
+services.ConfigureApplication();
 
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseDeveloperExceptionPage();
 }
 
-app.UseHttpsRedirection();
-app.UseAuthorization();
-app.MapControllers();
+app.UseExceptionHandler();
+app.UseFastEndpoints();
 app.MapHealthChecks("/health");
 
 app.Run();
