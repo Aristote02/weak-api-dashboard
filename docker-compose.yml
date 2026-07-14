@@ -105,6 +105,8 @@ services:
       ConnectionStrings__RabbitMq: ${CONNECTIONSTRINGS__RABBITMQ}
       WeakApi__BaseUrl: ${WEAK_API_BASE_URL}
       WeakApi__ApiKey: ${WEAK_API_KEY}
+      Ingestion__Enabled: ${INGESTION__ENABLED:-true}
+      Ingestion__PollingIntervalSeconds: ${INGESTION__POLLING_INTERVAL_SECONDS:-30}
     ports:
       - "5001:8080"
     depends_on:
