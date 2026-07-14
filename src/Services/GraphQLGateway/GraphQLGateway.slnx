@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="GraphQLGateway.Domain/GraphQLGateway.Domain.csproj" Id="63b2c868-8384-413e-926d-a01b772e5c07" />
+  <Project Path="GraphQLGateway.Application/GraphQLGateway.Application.csproj" Id="237644de-8624-4fe7-90bf-ba1fdbc54182" />
+  <Project Path="GraphQLGateway.Infrastructure/GraphQLGateway.Infrastructure.csproj" Id="f08573cd-0028-46c8-bf74-97117a8ac861" />
+  <Project Path="GraphQLGateway.API/GraphQLGateway.API.csproj" Id="a5fda3ff-ba20-499f-ba8a-96cf6ed38ada" />
+  <Project Path="GraphQLGateway.Tests/GraphQLGateway.Tests.csproj" />
+</Solution>

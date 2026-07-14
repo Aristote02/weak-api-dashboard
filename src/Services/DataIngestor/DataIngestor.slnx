@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="DataIngestor.Domain/DataIngestor.Domain.csproj" Id="dab58535-4dcb-4e03-baf1-3e84a0e3b336" />
+  <Project Path="DataIngestor.Application/DataIngestor.Application.csproj" Id="4ad0397a-054f-4387-8d24-064772135047" />
+  <Project Path="DataIngestor.Infrastructure/DataIngestor.Infrastructure.csproj" Id="74fd52d2-c5e2-4eef-aaf5-735ef869342a" />
+  <Project Path="DataIngestor.Api/DataIngestor.Api.csproj" Id="7497d063-abae-4939-9602-673fb2571acf" />
+  <Project Path="DataIngestor.Tests/DataIngestor.Tests.csproj" />
+</Solution>

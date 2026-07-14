@@ -16,15 +16,20 @@ Microservices dashboard that consumes an unstable external API, processes data v
 
 ```
 ├── docker-compose.yml
-├── WeakApiDashboard.slnx
+├── .env.example
 ├── src/
 │   ├── Services/
-│   │   ├── DataIngestor/           # Clean Architecture (.NET)
-│   │   ├── DataProcessor/          # Clean Architecture (.NET)
-│   │   ├── GraphQLGateway/         # Clean Architecture (.NET)
-│   │   └── NotificationService/    # N-Layer (.NET)
+│   │   ├── DataIngestor/
+│   │   │   └── DataIngestor.slnx     # open this in Visual Studio
+│   │   ├── DataProcessor/
+│   │   │   └── DataProcessor.slnx
+│   │   ├── GraphQLGateway/
+│   │   │   └── GraphQLGateway.slnx
+│   │   └── NotificationService/
+│   │       └── NotificationService.slnx
 │   ├── Frontend/                   # Angular 22 (local dev; not in compose yet)
 │   ├── Shared/
+│   │   ├── Shared.slnx
 │   │   ├── Contracts/              # Shared message contracts (RabbitMQ events)
 │   │   ├── BuildingBlocks/
 │   │   └── SharedKernel/
@@ -56,9 +61,15 @@ Microservices dashboard that consumes an unstable external API, processes data v
 # Copy environment template and set local credentials (never commit .env)
 cp .env.example .env
 
-# Restore and build all .NET services
-dotnet restore WeakApiDashboard.slnx
-dotnet build WeakApiDashboard.slnx
+# Restore and build a single microservice (open its .slnx in Visual Studio)
+dotnet restore src/Services/DataIngestor/DataIngestor.slnx
+dotnet build src/Services/DataIngestor/DataIngestor.slnx
+
+# Or build all .NET services from the repo root
+dotnet build src/Services/DataIngestor/DataIngestor.slnx
+dotnet build src/Services/DataProcessor/DataProcessor.slnx
+dotnet build src/Services/GraphQLGateway/GraphQLGateway.slnx
+dotnet build src/Services/NotificationService/NotificationService.slnx
 
 # Run the Angular frontend locally (not in docker-compose yet)
 cd src/Frontend
