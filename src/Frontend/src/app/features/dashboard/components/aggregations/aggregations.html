@@ -1,0 +1,128 @@
+<section id="aggregations" class="relative mx-auto w-full max-w-7xl px-6 py-24">
+  <div class="mb-10 flex flex-col gap-2">
+    <span class="text-xs uppercase tracking-[0.2em] text-primary/80">03 · Aggregations</span>
+    <h2 class="text-3xl font-bold sm:text-4xl md:text-5xl">
+      Grouped by <span class="text-aurora">location & type</span>
+    </h2>
+    <p class="max-w-xl text-muted-foreground">
+      Server-computed counts, averages, and min/max — straight from GraphQL
+      <code class="text-primary">meterReadingAggregations</code>.
+    </p>
+  </div>
+
+  <div class="grid gap-10 lg:grid-cols-2">
+    <div>
+      <h3 class="mb-4 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+        By location
+      </h3>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        @for (a of byLocation(); track a.key; let i = $index) {
+          <li class="agg-card glass group relative overflow-hidden rounded-2xl p-6" [style.--accent]="'#4ade80'" [style.animation-delay]="(i * 50) + 'ms'">
+            <div
+              class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              style="background: radial-gradient(600px 200px at 0% 0%, #4ade8022, transparent 60%)"
+            ></div>
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <p class="truncate text-lg font-semibold capitalize">{{ a.key }}</p>
+                <p class="text-xs uppercase tracking-widest text-muted-foreground">
+                  {{ a.count | number }} readings
+                </p>
+              </div>
+              <div
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-sm font-bold tabular-nums"
+                style="background: #4ade8022; color: #4ade80"
+              >
+                {{ a.average.toFixed(1) }}
+              </div>
+            </div>
+            <div class="mt-6">
+              <div class="flex justify-between text-[11px] text-muted-foreground">
+                <span>min {{ a.min.toFixed(1) }}</span>
+                <span>max {{ a.max.toFixed(1) }}</span>
+              </div>
+              <div class="relative mt-2 h-1.5 overflow-hidden rounded-full bg-white/5">
+                <div
+                  class="agg-bar absolute inset-y-0 left-0 rounded-full"
+                  style="background: linear-gradient(90deg, transparent, #4ade80, transparent); opacity: 0.9"
+                ></div>
+              </div>
+              <div class="relative mt-1 h-4">
+                <div
+                  class="absolute -translate-x-1/2 text-[10px] font-medium"
+                  [style.left.%]="avgPos(a)"
+                  style="color: #4ade80"
+                >
+                  ▲ avg
+                </div>
+              </div>
+            </div>
+          </li>
+        } @empty {
+          <div
+            class="glass col-span-full grid place-items-center rounded-2xl p-10 text-sm text-muted-foreground"
+          >
+            No aggregations yet.
+          </div>
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="mb-4 text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+        By type
+      </h3>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        @for (a of byType(); track a.key; let i = $index) {
+          <li class="agg-card glass group relative overflow-hidden rounded-2xl p-6" [style.animation-delay]="(i * 50) + 'ms'">
+            <div
+              class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              style="background: radial-gradient(600px 200px at 0% 0%, #a78bfa22, transparent 60%)"
+            ></div>
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0">
+                <p class="truncate text-lg font-semibold capitalize">{{ a.key }}</p>
+                <p class="text-xs uppercase tracking-widest text-muted-foreground">
+                  {{ a.count | number }} readings
+                </p>
+              </div>
+              <div
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-sm font-bold tabular-nums"
+                style="background: #a78bfa22; color: #a78bfa"
+              >
+                {{ a.average.toFixed(1) }}
+              </div>
+            </div>
+            <div class="mt-6">
+              <div class="flex justify-between text-[11px] text-muted-foreground">
+                <span>min {{ a.min.toFixed(1) }}</span>
+                <span>max {{ a.max.toFixed(1) }}</span>
+              </div>
+              <div class="relative mt-2 h-1.5 overflow-hidden rounded-full bg-white/5">
+                <div
+                  class="agg-bar absolute inset-y-0 left-0 rounded-full"
+                  style="background: linear-gradient(90deg, transparent, #a78bfa, transparent); opacity: 0.9"
+                ></div>
+              </div>
+              <div class="relative mt-1 h-4">
+                <div
+                  class="absolute -translate-x-1/2 text-[10px] font-medium"
+                  [style.left.%]="avgPos(a)"
+                  style="color: #a78bfa"
+                >
+                  ▲ avg
+                </div>
+              </div>
+            </div>
+          </li>
+        } @empty {
+          <div
+            class="glass col-span-full grid place-items-center rounded-2xl p-10 text-sm text-muted-foreground"
+          >
+            No aggregations yet.
+          </div>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

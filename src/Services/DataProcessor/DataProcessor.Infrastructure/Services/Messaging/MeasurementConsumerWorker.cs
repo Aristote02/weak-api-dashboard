@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using DataProcessor.Application.Abstractions.Services;
 using DataProcessor.Domain.Constants;
+using DataProcessor.Infrastructure.Observability;
 using DataProcessor.Domain.Options;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -116,6 +117,7 @@ public sealed class MeasurementConsumerWorker : BackgroundService
             var processingService = scope.ServiceProvider.GetRequiredService<IMeasurementProcessingService>();
             await processingService.ProcessAsync(measurement, rawPayload, stoppingToken);
 
+            ProcessingMetrics.RecordProcessed();
             channel.BasicAck(eventArgs.DeliveryTag, false);
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
@@ -124,6 +126,7 @@ public sealed class MeasurementConsumerWorker : BackgroundService
         }
         catch (Exception ex)
         {
+            ProcessingMetrics.RecordError();
             _logger.LogError(ex, "Failed to process measurement message.");
             channel.BasicNack(eventArgs.DeliveryTag, false, true);
         }

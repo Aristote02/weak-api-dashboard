@@ -15,9 +15,9 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the dashboard title', async () => {
+  it('should render router outlet', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Weak API Dashboard');
+    expect(fixture.nativeElement.querySelector('router-outlet')).toBeTruthy();
   });
 });

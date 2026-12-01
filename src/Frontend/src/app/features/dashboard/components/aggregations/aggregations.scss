@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.agg-card {
+  animation: card-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.agg-bar {
+  width: 0;
+  animation: bar-grow 0.9s ease-out 0.15s both;
+}
+
+@keyframes bar-grow {
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agg-card,
+  .agg-bar {
+    animation: none;
+  }
+
+  .agg-bar {
+    width: 100%;
+  }
+}

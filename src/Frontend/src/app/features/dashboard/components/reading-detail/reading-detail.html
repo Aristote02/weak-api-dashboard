@@ -1,0 +1,69 @@
+@if (reading(); as r) {
+  <div class="detail-overlay fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
+    <div
+      class="absolute inset-0 bg-background/70 backdrop-blur-sm"
+      (click)="close()"
+      aria-hidden="true"
+    ></div>
+    <div
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="r.location + ' ' + r.type + ' detail'"
+      class="detail-panel glass relative w-full max-w-lg rounded-t-3xl p-6 sm:rounded-3xl"
+    >
+      <button
+        type="button"
+        (click)="close()"
+        class="absolute right-4 top-4 rounded-full bg-white/5 p-2 text-muted-foreground transition-colors hover:text-foreground"
+        aria-label="Close detail"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[10px] uppercase tracking-widest text-muted-foreground">{{ r.type }}</span>
+      <h3 class="mt-1 text-2xl font-bold">{{ r.location }}</h3>
+      <div class="mt-4 flex items-baseline gap-1">
+        <span class="text-5xl font-bold tabular-nums" [style.color]="color()">
+          {{ r.value.toFixed(2) }}
+        </span>
+        <span class="text-sm text-muted-foreground">{{ unit() }}</span>
+      </div>
+
+      <div class="mt-6 h-28 w-full">
+        <canvas #sparkline></canvas>
+      </div>
+
+      <dl class="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
+        <div>
+          <dt class="text-[10px] uppercase tracking-widest text-muted-foreground">Samples</dt>
+          <dd class="mt-1 font-medium tabular-nums text-foreground/90">{{ series().length }}</dd>
+        </div>
+        <div>
+          <dt class="text-[10px] uppercase tracking-widest text-muted-foreground">Average</dt>
+          <dd class="mt-1 font-medium tabular-nums text-foreground/90">
+            {{ avg().toFixed(2) }} {{ unit() }}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[10px] uppercase tracking-widest text-muted-foreground">Recorded</dt>
+          <dd class="mt-1 font-medium tabular-nums text-foreground/90">
+            {{ formatTime(r.recordedAt) }}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[10px] uppercase tracking-widest text-muted-foreground">Ingested</dt>
+          <dd class="mt-1 font-medium tabular-nums text-foreground/90">
+            {{ formatTime(r.ingestedAt) }}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-[10px] uppercase tracking-widest text-muted-foreground">Reading ID</dt>
+          <dd class="mt-1 font-medium tabular-nums text-foreground/90">{{ r.id.slice(0, 8) }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+}

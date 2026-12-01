@@ -1,4 +1,49 @@
-<section class="dashboard">
-  <h2>Dashboard</h2>
-  <p>Latest values, charts, and aggregations will appear here.</p>
-</section>
+<div class="relative min-h-screen text-foreground">
+  <app-aurora-background />
+
+  <header
+    class="fixed left-0 right-0 top-0 z-30 mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
+  >
+    <a href="#" class="flex items-center gap-2 font-display font-bold tracking-tight">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-aurora shadow-glow">
+        <span class="h-2.5 w-2.5 rounded-sm bg-background"></span>
+      </span>
+      <span class="hidden sm:inline">Aurora Meters</span>
+    </a>
+    <nav class="glass hidden gap-1 rounded-full px-2 py-1.5 text-xs sm:flex">
+      <a href="#live" class="rounded-full px-3 py-1.5 hover:bg-white/5">Live</a>
+      <a href="#chart" class="rounded-full px-3 py-1.5 hover:bg-white/5">Trends</a>
+      <a href="#aggregations" class="rounded-full px-3 py-1.5 hover:bg-white/5">Aggregations</a>
+    </nav>
+  </header>
+
+  <main class="relative">
+    <app-hero [liveCount]="liveCount()" />
+
+    <div class="mx-auto w-full max-w-7xl px-6">
+      <app-filter-bar [filters]="filters()" (filtersChange)="onFiltersChange($event)" />
+    </div>
+
+    <app-scroll-reveal>
+      <app-live-readings
+        [readings]="readings()"
+        [loading]="loading()"
+        [error]="queryError()"
+        [status]="streamStatus()"
+      />
+    </app-scroll-reveal>
+
+    <app-scroll-reveal>
+      <app-readings-chart [readings]="readings()" />
+    </app-scroll-reveal>
+
+    <app-scroll-reveal>
+      <app-aggregations [byLocation]="byLocation()" [byType]="byType()" />
+    </app-scroll-reveal>
+
+    <footer class="mx-auto max-w-7xl px-6 pb-12 pt-8 text-center text-xs text-muted-foreground">
+      GraphQL at <code class="text-primary">/graphql</code> · SignalR event
+      <code class="text-primary">meterReadingReceived</code>
+    </footer>
+  </main>
+</div>
