@@ -7,7 +7,7 @@ public sealed class WeakApiClient(IWeakApiRefitClient refitClient) : IWeakApiCli
 {
     public async Task<IReadOnlyList<MeterReadingModel>> GetMeterReadingsAsync(CancellationToken cancellationToken)
     {
-        var readings = await refitClient.GetMetersAsync(cancellationToken);
-        return readings ?? Array.Empty<MeterReadingModel>();
+        var meters = await refitClient.GetMetersAsync(cancellationToken);
+        return meters is null ? Array.Empty<MeterReadingModel>() : WeakAppMeterMapper.MapMany(meters);
     }
 }

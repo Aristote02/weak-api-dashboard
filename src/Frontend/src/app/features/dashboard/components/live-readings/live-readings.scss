@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.reading-card {
+  animation: card-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-card {
+    animation: none;
+  }
+}

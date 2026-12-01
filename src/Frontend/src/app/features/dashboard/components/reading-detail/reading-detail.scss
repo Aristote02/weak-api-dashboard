@@ -1,0 +1,38 @@
+:host {
+  display: contents;
+}
+
+.detail-overlay {
+  animation: detail-fade 0.25s ease both;
+}
+
+.detail-panel {
+  animation: detail-slide 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes detail-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes detail-slide {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-overlay,
+  .detail-panel {
+    animation: none;
+  }
+}

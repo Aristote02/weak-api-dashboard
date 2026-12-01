@@ -5,6 +5,7 @@ using GraphQLGateway.Application.DI;
 using GraphQLGateway.Domain.Options;
 using GraphQLGateway.Infrastructure;
 using GraphQLGateway.Infrastructure.Data;
+using Prometheus;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,14 @@ services.AddExceptionHandler<GlobalExceptionHandler>();
 services.AddInfrastructure(configuration);
 services.ConfigureApplication();
 
+services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+        policy.WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
+
 services
     .AddGraphQLServer()
     .AddQueryType<Query>()
@@ -38,9 +47,12 @@ if (app.Environment.IsDevelopment())
     app.UseDeveloperExceptionPage();
 }
 
+app.UseHttpMetrics();
 app.UseExceptionHandler();
-app.MapGraphQL("/graphql");
+app.UseCors("AllowFrontend");
+app.MapGraphQL("/graphql").RequireCors("AllowFrontend");
 app.MapHealthChecks("/health");
+app.MapMetrics();
 
 app.Run();
 

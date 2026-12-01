@@ -1,0 +1,18 @@
+.aurora-blobs {
+  background:
+    radial-gradient(60% 45% at 20% 20%, oklch(0.72 0.17 300 / 55%), transparent 60%),
+    radial-gradient(55% 45% at 80% 15%, oklch(0.78 0.18 155 / 45%), transparent 60%),
+    radial-gradient(60% 50% at 50% 90%, oklch(0.75 0.19 340 / 35%), transparent 60%),
+    radial-gradient(50% 40% at 90% 70%, oklch(0.7 0.18 220 / 40%), transparent 60%);
+}
+
+.aurora-wash {
+  background: radial-gradient(1200px 600px at 50% -10%, transparent, var(--background) 75%);
+}
+
+.aurora-grain {
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: radial-gradient(oklch(1 0 0 / 50%) 1px, transparent 1px);
+  background-size: 3px 3px;
+}

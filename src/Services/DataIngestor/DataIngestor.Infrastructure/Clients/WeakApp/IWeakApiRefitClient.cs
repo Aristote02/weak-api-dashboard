@@ -6,5 +6,5 @@ namespace DataIngestor.Infrastructure.Clients.WeakApp;
 public interface IWeakApiRefitClient
 {
     [Get("/meters")]
-    Task<IReadOnlyList<MeterReadingModel>> GetMetersAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<WeakAppMeterDto>> GetMetersAsync(CancellationToken cancellationToken = default);
 }

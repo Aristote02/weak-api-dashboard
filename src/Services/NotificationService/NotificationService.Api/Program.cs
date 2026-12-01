@@ -5,6 +5,7 @@ using NotificationService.Api.Services;
 using NotificationService.BusinessLogic.Abstractions;
 using NotificationService.BusinessLogic.DI;
 using NotificationService.BusinessLogic.Options;
+using Prometheus;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,10 +45,12 @@ if (app.Environment.IsDevelopment())
     app.UseDeveloperExceptionPage();
 }
 
+app.UseHttpMetrics();
 app.UseCors("AllowFrontend");
 app.UseExceptionHandler();
 app.MapHub<NotificationHub>(NotificationHub.HubPath).RequireCors("AllowFrontend");
 app.MapHealthChecks("/health");
+app.MapMetrics();
 
 app.Run();
 

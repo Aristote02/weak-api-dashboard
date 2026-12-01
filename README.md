@@ -2,6 +2,24 @@
 
 Microservices dashboard that consumes an unstable external API, processes data via a message queue, and exposes it through GraphQL with real-time SignalR notifications.
 
+> **Aurora Meters** is the Angular frontend of this project.
+
+## Status
+
+- ✅ End-to-end pipeline working locally: unstable API → Data Ingestor → RabbitMQ → Data Processor → Postgres → GraphQL Gateway → SignalR → Angular
+- ✅ Per-service CI (build, tests, architecture tests, Docker) and Gitleaks secret scanning
+- 🚧 Frontend runs locally (`npm start`) and is not yet part of `docker compose`
+
+## Screenshots
+
+**Live overview**
+
+![Live overview](docs/images/hero.png)
+
+| Live feed (SignalR) | Trends per utility |
+|---|---|
+| ![Live feed](docs/images/live-feed.png) | ![Trends](docs/images/trends.png) |
+
 ## Architecture
 
 | Service | Responsibility |
@@ -61,24 +79,20 @@ Microservices dashboard that consumes an unstable external API, processes data v
 # Copy environment template and set local credentials (never commit .env)
 cp .env.example .env
 
-# Restore and build a single microservice (open its .slnx in Visual Studio)
-dotnet restore src/Services/DataIngestor/DataIngestor.slnx
-dotnet build src/Services/DataIngestor/DataIngestor.slnx
-
-# Or build all .NET services from the repo root
-dotnet build src/Services/DataIngestor/DataIngestor.slnx
-dotnet build src/Services/DataProcessor/DataProcessor.slnx
-dotnet build src/Services/GraphQLGateway/GraphQLGateway.slnx
-dotnet build src/Services/NotificationService/NotificationService.slnx
-
-# Run the Angular frontend locally (not in docker-compose yet)
-cd src/Frontend
-npm install
-npm start
+# Clone WeakApp once (required — remote git build contexts fail on Windows Docker)
+git clone --depth 1 https://github.com/nantonov/WeakApp.git vendor/WeakApp
 
 # Run backend + infrastructure (reads variables from .env)
 docker compose up --build
+
+# In a second terminal — Angular frontend (not in compose yet)
+cd src/Frontend
+npm install
+npm start
 ```
+
+`WEAK_API_KEY` in `.env` must match WeakApp (`supersecret` in the upstream demo).
+`vendor/WeakApp/` is gitignored; re-clone if you delete it.
 
 ## Recommended implementation order
 

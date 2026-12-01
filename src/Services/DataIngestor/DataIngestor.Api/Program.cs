@@ -4,6 +4,7 @@ using DataIngestor.Application.DI;
 using DataIngestor.Domain.Options;
 using DataIngestor.Infrastructure;
 using FastEndpoints;
+using Prometheus;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,8 +34,10 @@ if (app.Environment.IsDevelopment())
     app.UseDeveloperExceptionPage();
 }
 
+app.UseHttpMetrics();
 app.UseExceptionHandler();
 app.UseFastEndpoints();
 app.MapHealthChecks("/health");
+app.MapMetrics();
 
 app.Run();

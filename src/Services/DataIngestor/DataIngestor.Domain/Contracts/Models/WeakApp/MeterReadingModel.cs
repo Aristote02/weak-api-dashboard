@@ -1,7 +1,7 @@
 namespace DataIngestor.Domain.Contracts.Models.WeakApp;
 
 /// <summary>
-/// Shape returned by the unstable WeakApp <c>GET /meters</c> endpoint.
+/// Normalized meter reading used inside the ingestor after mapping WeakApp payloads.
 /// </summary>
 public sealed record MeterReadingModel
 {

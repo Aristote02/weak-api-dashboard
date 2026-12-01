@@ -1,5 +1,6 @@
 using DataIngestor.Application.Abstractions.Services;
 using DataIngestor.Domain.Options;
+using DataIngestor.Infrastructure.Observability;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -44,7 +45,8 @@ public sealed class IngestionWorker : BackgroundService
             {
                 await using var scope = _scopeFactory.CreateAsyncScope();
                 var ingestionService = scope.ServiceProvider.GetRequiredService<IIngestionService>();
-                await ingestionService.IngestAsync(stoppingToken);
+                var result = await ingestionService.IngestAsync(stoppingToken);
+                IngestionMetrics.RecordSuccess(result);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {
@@ -52,6 +54,7 @@ public sealed class IngestionWorker : BackgroundService
             }
             catch (Exception ex)
             {
+                IngestionMetrics.RecordError();
                 _logger.LogError(ex, "Error during scheduled ingestion.");
             }
 
