@@ -4,7 +4,7 @@ export const LOCATIONS = ['Building A', 'Building B', 'Building C', 'Substation 
 export const TYPES = ['electricity', 'water', 'gas', 'heat'];
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
-const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
+const pick = <T>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
 
 export function makeMockReading(overrides: Partial<MeterReading> = {}): MeterReading {
   const type = overrides.type ?? pick(TYPES);

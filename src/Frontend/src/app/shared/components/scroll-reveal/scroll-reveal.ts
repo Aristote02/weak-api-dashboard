@@ -1,11 +1,4 @@
-import {
-  afterNextRender,
-  Component,
-  ElementRef,
-  inject,
-  input,
-  OnDestroy,
-} from '@angular/core';
+import { afterNextRender, Component, ElementRef, inject, input, OnDestroy } from '@angular/core';
 
 @Component({
   selector: 'app-scroll-reveal',

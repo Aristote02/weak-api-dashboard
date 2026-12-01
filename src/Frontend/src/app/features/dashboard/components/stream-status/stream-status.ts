@@ -13,7 +13,12 @@ export class StreamStatusBadge {
   protected readonly meta = computed(() => {
     switch (this.status()) {
       case 'connecting':
-        return { label: 'Connecting…', className: 'text-muted-foreground', spin: true, icon: 'loader' };
+        return {
+          label: 'Connecting…',
+          className: 'text-muted-foreground',
+          spin: true,
+          icon: 'loader',
+        };
       case 'live':
         return { label: 'Live · SignalR', className: 'text-primary', spin: false, icon: 'radio' };
       case 'reconnecting':

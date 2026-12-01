@@ -22,7 +22,15 @@ import {
 } from 'chart.js';
 import type { MeterReading } from '../../../../core/models/meter-reading';
 
-Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip);
+Chart.register(
+  LineController,
+  LineElement,
+  PointElement,
+  LinearScale,
+  CategoryScale,
+  Filler,
+  Tooltip,
+);
 
 @Component({
   selector: 'app-reading-detail',

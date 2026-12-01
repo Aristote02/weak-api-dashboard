@@ -18,7 +18,13 @@
         [disabled]="readings().length === 0"
         class="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-foreground/90 transition-colors hover:text-foreground disabled:opacity-40"
       >
-        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <polyline points="7 10 12 15 17 10" />
           <line x1="12" x2="12" y1="15" y2="3" />
@@ -33,7 +39,13 @@
         title="Shortcut: Space"
       >
         @if (paused()) {
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
             <polygon points="6 3 20 12 6 21 6 3" />
           </svg>
           Resume live
@@ -45,7 +57,13 @@
             </span>
           }
         } @else {
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
             <rect width="4" height="16" x="6" y="4" rx="1" />
             <rect width="4" height="16" x="14" y="4" rx="1" />
           </svg>
@@ -68,7 +86,7 @@
       @for (s of skeletons; track $index) {
         <div
           class="glass h-40 animate-pulse rounded-2xl"
-          [style.animation-delay]="($index * 80) + 'ms'"
+          [style.animation-delay]="$index * 80 + 'ms'"
         ></div>
       }
     </div>

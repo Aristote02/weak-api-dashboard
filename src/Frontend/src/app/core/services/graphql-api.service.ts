@@ -77,8 +77,14 @@ const mockReadings = makeMockReadings(80);
 function mockResolve(operationName: string | undefined, variables: Record<string, unknown>) {
   if (operationName === 'LatestReadings' || operationName === 'FilteredReadings') {
     let data = [...mockReadings];
-    const { location, type, recordedFrom, recordedTo, take = 50, skip = 0 } =
-      variables as LatestReadingsVariables;
+    const {
+      location,
+      type,
+      recordedFrom,
+      recordedTo,
+      take = 50,
+      skip = 0,
+    } = variables as LatestReadingsVariables;
     if (location) data = data.filter((r) => r.location === location);
     if (type) data = data.filter((r) => r.type === type);
     if (recordedFrom) data = data.filter((r) => +new Date(r.recordedAt) >= +new Date(recordedFrom));
@@ -163,9 +169,7 @@ export class GraphqlApiService {
         .then((result) => ({
           data: result.data?.meterReadings ?? [],
           usedMock: this.lastUsedMock,
-          error: this.lastUsedMock
-            ? new Error('GraphQL backend unreachable')
-            : undefined,
+          error: this.lastUsedMock ? new Error('GraphQL backend unreachable') : undefined,
         })),
     );
   }

@@ -4,12 +4,18 @@
   <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
     <div class="absolute inset-0 bg-background/55"></div>
     <div class="hero-aurora absolute inset-0 mix-blend-screen opacity-70"></div>
-    <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background"></div>
+    <div
+      class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background"
+    ></div>
   </div>
 
-  <div class="hero-enter glass mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-foreground/80 shadow-glow">
+  <div
+    class="hero-enter glass mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-foreground/80 shadow-glow"
+  >
     <span class="relative flex h-2 w-2">
-      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
+      <span
+        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"
+      ></span>
       <span class="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
     </span>
     Live · {{ liveCount() | number }} readings ingested
@@ -36,7 +42,9 @@
       class="group inline-flex items-center gap-2 rounded-full bg-aurora px-6 py-3 text-sm font-semibold text-background shadow-glow transition-transform hover:scale-[1.03]"
     >
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+        <path
+          d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+        />
       </svg>
       Open live feed
     </a>
@@ -55,7 +63,9 @@
     </a>
   </div>
 
-  <div class="hero-enter hero-enter-delay-4 absolute bottom-8 left-1/2 -translate-x-1/2 text-xs text-muted-foreground">
+  <div
+    class="hero-enter hero-enter-delay-4 absolute bottom-8 left-1/2 -translate-x-1/2 text-xs text-muted-foreground"
+  >
     <div class="flex flex-col items-center gap-2">
       <span>Scroll</span>
       <span class="relative flex h-8 w-5 justify-center rounded-full border border-border">

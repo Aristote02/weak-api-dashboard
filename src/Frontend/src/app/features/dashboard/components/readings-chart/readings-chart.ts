@@ -1,12 +1,4 @@
-import {
-  Component,
-  effect,
-  ElementRef,
-  input,
-  OnDestroy,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, effect, ElementRef, input, OnDestroy, signal, viewChild } from '@angular/core';
 import {
   Chart,
   Filler,
@@ -75,10 +67,7 @@ export class ReadingsChart implements OnDestroy {
     this.chart?.destroy();
   }
 
-  private render(
-    data: ReturnType<typeof buildSeries>['data'],
-    types: string[],
-  ) {
+  private render(data: ReturnType<typeof buildSeries>['data'], types: string[]) {
     const canvas = this.canvas()?.nativeElement;
     if (!canvas) return;
 

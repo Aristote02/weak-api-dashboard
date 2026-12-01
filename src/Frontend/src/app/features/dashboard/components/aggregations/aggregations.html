@@ -17,7 +17,11 @@
       </h3>
       <ul class="grid gap-4 sm:grid-cols-2">
         @for (a of byLocation(); track a.key; let i = $index) {
-          <li class="agg-card glass group relative overflow-hidden rounded-2xl p-6" [style.--accent]="'#4ade80'" [style.animation-delay]="(i * 50) + 'ms'">
+          <li
+            class="agg-card glass group relative overflow-hidden rounded-2xl p-6"
+            [style.--accent]="'#4ade80'"
+            [style.animation-delay]="i * 50 + 'ms'"
+          >
             <div
               class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               style="background: radial-gradient(600px 200px at 0% 0%, #4ade8022, transparent 60%)"
@@ -44,7 +48,10 @@
               <div class="relative mt-2 h-1.5 overflow-hidden rounded-full bg-white/5">
                 <div
                   class="agg-bar absolute inset-y-0 left-0 rounded-full"
-                  style="background: linear-gradient(90deg, transparent, #4ade80, transparent); opacity: 0.9"
+                  style="
+                    background: linear-gradient(90deg, transparent, #4ade80, transparent);
+                    opacity: 0.9;
+                  "
                 ></div>
               </div>
               <div class="relative mt-1 h-4">
@@ -74,7 +81,10 @@
       </h3>
       <ul class="grid gap-4 sm:grid-cols-2">
         @for (a of byType(); track a.key; let i = $index) {
-          <li class="agg-card glass group relative overflow-hidden rounded-2xl p-6" [style.animation-delay]="(i * 50) + 'ms'">
+          <li
+            class="agg-card glass group relative overflow-hidden rounded-2xl p-6"
+            [style.animation-delay]="i * 50 + 'ms'"
+          >
             <div
               class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               style="background: radial-gradient(600px 200px at 0% 0%, #a78bfa22, transparent 60%)"
@@ -101,7 +111,10 @@
               <div class="relative mt-2 h-1.5 overflow-hidden rounded-full bg-white/5">
                 <div
                   class="agg-bar absolute inset-y-0 left-0 rounded-full"
-                  style="background: linear-gradient(90deg, transparent, #a78bfa, transparent); opacity: 0.9"
+                  style="
+                    background: linear-gradient(90deg, transparent, #a78bfa, transparent);
+                    opacity: 0.9;
+                  "
                 ></div>
               </div>
               <div class="relative mt-1 h-4">
