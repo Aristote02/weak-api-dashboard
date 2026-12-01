@@ -1,23 +1,22 @@
 services:
+  # Build from a local clone — remote git contexts fail on Windows Docker Desktop.
+  # One-time: git clone --depth 1 https://github.com/nantonov/WeakApp.git vendor/WeakApp
   weak-api:
     image: weakapp-api:local
     build:
-      context: https://github.com/nantonov/WeakApp.git#main
+      context: ./vendor/WeakApp
     container_name: weak-api
     ports:
       - "8080:8080"
     environment:
       ASPNETCORE_URLS: http://+:8080
     healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "curl -sf http://localhost:8080/health || curl -sf http://localhost:8080/healthz || exit 1",
-        ]
-      interval: 15s
+      # WeakApp image has neither curl nor wget — probe the listening port instead.
+      test: ["CMD-SHELL", "bash -c 'echo >/dev/tcp/127.0.0.1/8080'"]
+      interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 30s
+      start_period: 20s
     networks:
       - weak-net
 
@@ -62,6 +61,29 @@ services:
       retries: 5
     networks:
       - weak-net
+
+  # Import exchanges/queues after the broker has seeded RABBITMQ_DEFAULT_USER.
+  rabbitmq-init:
+    image: rabbitmq:3.13-management-alpine
+    container_name: rabbitmq-init
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    volumes:
+      - ./src/Infrastructure/rabbitmq/definitions.json:/definitions.json:ro
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -eu
+        rabbitmqadmin --host=rabbitmq --username="$$RABBITMQ_DEFAULT_USER" --password="$$RABBITMQ_DEFAULT_PASS" import /definitions.json
+        echo "RabbitMQ definitions imported."
+    networks:
+      - weak-net
+    restart: "no"
 
   prometheus:
     image: prom/prometheus:v2.54.1
@@ -110,8 +132,8 @@ services:
     ports:
       - "5001:8080"
     depends_on:
-      rabbitmq:
-        condition: service_healthy
+      rabbitmq-init:
+        condition: service_completed_successfully
       weak-api:
         condition: service_healthy
     networks:
@@ -131,8 +153,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-      rabbitmq:
-        condition: service_healthy
+      rabbitmq-init:
+        condition: service_completed_successfully
     networks:
       - weak-net
 
@@ -165,8 +187,8 @@ services:
     ports:
       - "5004:8080"
     depends_on:
-      rabbitmq:
-        condition: service_healthy
+      rabbitmq-init:
+        condition: service_completed_successfully
     networks:
       - weak-net
 

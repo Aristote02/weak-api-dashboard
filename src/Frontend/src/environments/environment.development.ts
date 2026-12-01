@@ -1,5 +1,7 @@
 export const environment = {
   production: false,
-  graphqlUrl: 'http://localhost:5003/graphql',
-  signalrHubUrl: 'http://localhost:5004/hubs/notifications',
+  // Proxied by proxy.conf.json during `npm start` → GraphQL Gateway :5003
+  graphqlUrl: '/graphql',
+  // Proxied by proxy.conf.json → Notification Service :5004
+  signalrHubUrl: '/hubs/notifications',
 };

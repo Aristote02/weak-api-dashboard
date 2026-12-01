@@ -81,3 +81,6 @@ yarn-error.log*
 # Docker / local overrides
 docker-compose.override.yml
 *.log
+
+# External WeakApp source (cloned locally for Windows-friendly Compose builds)
+vendor/WeakApp/

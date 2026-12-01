@@ -17,7 +17,8 @@ public static class ServicesCollectionExtension
     {
         ContentSerializer = new SystemTextJsonContentSerializer(new JsonSerializerOptions
         {
-            PropertyNameCaseInsensitive = true
+            PropertyNameCaseInsensitive = true,
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         })
     };
 

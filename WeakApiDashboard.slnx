@@ -4,7 +4,90 @@
   <Folder Name="/src/Frontend/">
     <File Path="src/Frontend/package.json" />
     <File Path="src/Frontend/angular.json" />
+    <File Path="src/Frontend/tsconfig.json" />
+    <File Path="src/Frontend/tsconfig.app.json" />
+    <File Path="src/Frontend/tsconfig.spec.json" />
+    <File Path="src/Frontend/.postcssrc.json" />
     <File Path="src/Frontend/README.md" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/">
+    <File Path="src/Frontend/src/index.html" />
+    <File Path="src/Frontend/src/main.ts" />
+    <File Path="src/Frontend/src/styles.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/environments/">
+    <File Path="src/Frontend/src/environments/environment.ts" />
+    <File Path="src/Frontend/src/environments/environment.development.ts" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/">
+    <File Path="src/Frontend/src/app/app.ts" />
+    <File Path="src/Frontend/src/app/app.html" />
+    <File Path="src/Frontend/src/app/app.scss" />
+    <File Path="src/Frontend/src/app/app.config.ts" />
+    <File Path="src/Frontend/src/app/app.routes.ts" />
+    <File Path="src/Frontend/src/app/app.spec.ts" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/core/models/">
+    <File Path="src/Frontend/src/app/core/models/meter-reading.ts" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/core/services/">
+    <File Path="src/Frontend/src/app/core/services/graphql-api.service.ts" />
+    <File Path="src/Frontend/src/app/core/services/notification-hub.service.ts" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/core/utils/">
+    <File Path="src/Frontend/src/app/core/utils/mock-data.ts" />
+    <File Path="src/Frontend/src/app/core/utils/export-csv.ts" />
+    <File Path="src/Frontend/src/app/core/utils/chart-series.ts" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/shared/components/aurora-background/">
+    <File Path="src/Frontend/src/app/shared/components/aurora-background/aurora-background.ts" />
+    <File Path="src/Frontend/src/app/shared/components/aurora-background/aurora-background.html" />
+    <File Path="src/Frontend/src/app/shared/components/aurora-background/aurora-background.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/shared/components/scroll-reveal/">
+    <File Path="src/Frontend/src/app/shared/components/scroll-reveal/scroll-reveal.ts" />
+    <File Path="src/Frontend/src/app/shared/components/scroll-reveal/scroll-reveal.html" />
+    <File Path="src/Frontend/src/app/shared/components/scroll-reveal/scroll-reveal.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/features/dashboard/">
+    <File Path="src/Frontend/src/app/features/dashboard/dashboard.ts" />
+    <File Path="src/Frontend/src/app/features/dashboard/dashboard.html" />
+    <File Path="src/Frontend/src/app/features/dashboard/dashboard.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/features/dashboard/components/hero/">
+    <File Path="src/Frontend/src/app/features/dashboard/components/hero/hero.ts" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/hero/hero.html" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/hero/hero.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/features/dashboard/components/filter-bar/">
+    <File Path="src/Frontend/src/app/features/dashboard/components/filter-bar/filter-bar.ts" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/filter-bar/filter-bar.html" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/filter-bar/filter-bar.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/features/dashboard/components/live-readings/">
+    <File Path="src/Frontend/src/app/features/dashboard/components/live-readings/live-readings.ts" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/live-readings/live-readings.html" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/live-readings/live-readings.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/features/dashboard/components/readings-chart/">
+    <File Path="src/Frontend/src/app/features/dashboard/components/readings-chart/readings-chart.ts" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/readings-chart/readings-chart.html" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/readings-chart/readings-chart.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/features/dashboard/components/aggregations/">
+    <File Path="src/Frontend/src/app/features/dashboard/components/aggregations/aggregations.ts" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/aggregations/aggregations.html" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/aggregations/aggregations.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/features/dashboard/components/reading-detail/">
+    <File Path="src/Frontend/src/app/features/dashboard/components/reading-detail/reading-detail.ts" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/reading-detail/reading-detail.html" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/reading-detail/reading-detail.scss" />
+  </Folder>
+  <Folder Name="/src/Frontend/src/app/features/dashboard/components/stream-status/">
+    <File Path="src/Frontend/src/app/features/dashboard/components/stream-status/stream-status.ts" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/stream-status/stream-status.html" />
+    <File Path="src/Frontend/src/app/features/dashboard/components/stream-status/stream-status.scss" />
   </Folder>
   <Folder Name="/src/Infrastructure/">
     <File Path="src/Infrastructure/README.md" />

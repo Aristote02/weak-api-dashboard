@@ -1,0 +1,49 @@
+<section id="chart" class="relative mx-auto w-full max-w-7xl px-6 py-24">
+  <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col gap-2">
+      <span class="text-xs uppercase tracking-[0.2em] text-primary/80">02 · Time series</span>
+      <h2 class="text-3xl font-bold sm:text-4xl md:text-5xl">
+        Values over time, <span class="text-aurora">per utility</span>
+      </h2>
+      <p class="max-w-xl text-muted-foreground">
+        Averaged per bucket across every location so trends stay legible even under bursty
+        ingestion.
+      </p>
+    </div>
+    <div
+      class="glass inline-flex gap-1 self-start rounded-full p-1 text-xs sm:self-end"
+      role="group"
+      aria-label="Chart granularity"
+    >
+      @for (g of options; track g.value) {
+        <button
+          type="button"
+          (click)="setGranularity(g.value)"
+          [attr.aria-pressed]="granularity() === g.value"
+          class="rounded-full px-3 py-1.5 transition-colors"
+          [class]="
+            granularity() === g.value
+              ? 'rounded-full px-3 py-1.5 transition-colors bg-primary/20 font-semibold text-primary'
+              : 'rounded-full px-3 py-1.5 transition-colors text-muted-foreground hover:text-foreground'
+          "
+        >
+          {{ g.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="glass rounded-3xl p-4 sm:p-6">
+    <div class="h-[380px] w-full">
+      <canvas #chartCanvas></canvas>
+    </div>
+    <div class="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
+      @for (t of legendTypes(); track t) {
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full" [style.background]="colorFor(t)"></span>
+          {{ t }}
+        </span>
+      }
+    </div>
+  </div>
+</section>

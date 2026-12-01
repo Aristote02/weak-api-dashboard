@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NotificationService.BusinessLogic.Abstractions.Services;
 using NotificationService.BusinessLogic.Constants;
+using NotificationService.BusinessLogic.Observability;
 using NotificationService.BusinessLogic.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
@@ -113,6 +114,7 @@ public sealed class MeasurementNotificationConsumerWorker : BackgroundService
             var processingService = scope.ServiceProvider.GetRequiredService<INotificationProcessingService>();
             await processingService.ProcessMeasurementAsync(measurement, stoppingToken);
 
+            NotificationMetrics.RecordSent();
             channel.BasicAck(eventArgs.DeliveryTag, false);
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
@@ -121,6 +123,7 @@ public sealed class MeasurementNotificationConsumerWorker : BackgroundService
         }
         catch (Exception ex)
         {
+            NotificationMetrics.RecordError();
             _logger.LogError(ex, "Failed to process notification message.");
             channel.BasicNack(eventArgs.DeliveryTag, false, true);
         }

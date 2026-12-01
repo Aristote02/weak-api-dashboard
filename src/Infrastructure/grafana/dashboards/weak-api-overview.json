@@ -1,36 +1,254 @@
 {
-  "id": null,
   "uid": "weak-api-overview",
   "title": "Weak API Overview",
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
-  "refresh": "30s",
+  "version": 2,
+  "refresh": "15s",
+  "tags": ["weak-api", "overview"],
+  "time": { "from": "now-1h", "to": "now" },
   "panels": [
+    {
+      "id": 100,
+      "type": "row",
+      "title": "Service health",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
+      "collapsed": false
+    },
     {
       "id": 1,
       "type": "stat",
-      "title": "Prometheus up",
-      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
-      "targets": [
-        {
-          "expr": "up{job=\"prometheus\"}",
-          "refId": "A"
+      "title": "Data Ingestor",
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 1 },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
         }
-      ]
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "up{job=\"data-ingestor\"}", "refId": "A" }]
     },
     {
       "id": 2,
-      "type": "timeseries",
-      "title": "Service health (up)",
-      "gridPos": { "h": 8, "w": 18, "x": 6, "y": 0 },
-      "targets": [
-        {
-          "expr": "up",
-          "legendFormat": "{{job}}",
-          "refId": "A"
+      "type": "stat",
+      "title": "Data Processor",
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 1 },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
         }
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "up{job=\"data-processor\"}", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "GraphQL Gateway",
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 1 },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
+        }
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "up{job=\"graphql-gateway\"}", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Notification Service",
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 1 },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
+        }
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "up{job=\"notification-service\"}", "refId": "A" }]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "RabbitMQ",
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 1 },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
+        }
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "up{job=\"rabbitmq\"}", "refId": "A" }]
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Prometheus",
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 1 },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] }
+        }
+      },
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "up{job=\"prometheus\"}", "refId": "A" }]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Scrape targets over time",
+      "gridPos": { "h": 7, "w": 24, "x": 0, "y": 5 },
+      "fieldConfig": { "defaults": { "custom": { "drawStyle": "line", "fillOpacity": 10, "lineWidth": 2 } } },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" }, "tooltip": { "mode": "multi" } },
+      "targets": [{ "expr": "up", "legendFormat": "{{job}}", "refId": "A" }]
+    },
+    {
+      "id": 200,
+      "type": "row",
+      "title": "Data pipeline",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 12 },
+      "collapsed": false
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Ingestion — readings published / min",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 13 },
+      "fieldConfig": { "defaults": { "unit": "rpm", "custom": { "drawStyle": "bars", "fillOpacity": 50 } } },
+      "targets": [{ "expr": "rate(weakapi_ingestion_readings_published_total[5m]) * 60", "legendFormat": "published/min", "refId": "A" }]
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Ingestion — readings fetched / min",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 13 },
+      "fieldConfig": { "defaults": { "unit": "rpm", "custom": { "drawStyle": "bars", "fillOpacity": 50 } } },
+      "targets": [{ "expr": "rate(weakapi_ingestion_readings_fetched_total[5m]) * 60", "legendFormat": "fetched/min", "refId": "A" }]
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Ingestion errors",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 13 },
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "red" }, "custom": { "drawStyle": "bars", "fillOpacity": 60 } } },
+      "targets": [{ "expr": "increase(weakapi_ingestion_errors_total[5m])", "legendFormat": "errors", "refId": "A" }]
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Processor — messages persisted / min",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 21 },
+      "fieldConfig": { "defaults": { "unit": "rpm", "custom": { "drawStyle": "line", "fillOpacity": 20 } } },
+      "targets": [{ "expr": "rate(weakapi_processor_messages_processed_total[5m]) * 60", "legendFormat": "persisted/min", "refId": "A" }]
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Notifications — SignalR broadcasts / min",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 21 },
+      "fieldConfig": { "defaults": { "unit": "rpm", "custom": { "drawStyle": "line", "fillOpacity": 20 } } },
+      "targets": [{ "expr": "rate(weakapi_notification_messages_sent_total[5m]) * 60", "legendFormat": "sent/min", "refId": "A" }]
+    },
+    {
+      "id": 300,
+      "type": "row",
+      "title": "RabbitMQ",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 29 },
+      "collapsed": false
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "Message throughput (received vs delivered)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 30 },
+      "fieldConfig": { "defaults": { "unit": "ops", "custom": { "drawStyle": "line", "fillOpacity": 15 } } },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        { "expr": "rate(rabbitmq_global_messages_received_total[1m])", "legendFormat": "received/s", "refId": "A" },
+        { "expr": "rate(rabbitmq_global_messages_delivered_total[1m])", "legendFormat": "delivered/s", "refId": "B" }
       ]
+    },
+    {
+      "id": 21,
+      "type": "timeseries",
+      "title": "Queue depth (messages waiting)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 30 },
+      "fieldConfig": { "defaults": { "custom": { "drawStyle": "line", "fillOpacity": 30 } } },
+      "targets": [{ "expr": "rabbitmq_queue_messages", "legendFormat": "{{queue}}", "refId": "A" }]
+    },
+    {
+      "id": 22,
+      "type": "stat",
+      "title": "Active consumers",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 38 },
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "rabbitmq_consumers", "refId": "A" }]
+    },
+    {
+      "id": 23,
+      "type": "stat",
+      "title": "Connections",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 38 },
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "rabbitmq_connections", "refId": "A" }]
+    },
+    {
+      "id": 24,
+      "type": "stat",
+      "title": "RabbitMQ memory",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 38 },
+      "fieldConfig": { "defaults": { "unit": "bytes" } },
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "rabbitmq_process_resident_memory_bytes", "refId": "A" }]
+    },
+    {
+      "id": 25,
+      "type": "stat",
+      "title": "Total messages received (lifetime)",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 38 },
+      "options": { "colorMode": "value", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"] } },
+      "targets": [{ "expr": "rabbitmq_global_messages_received_total", "refId": "A" }]
+    },
+    {
+      "id": 400,
+      "type": "row",
+      "title": "HTTP (GraphQL Gateway)",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 42 },
+      "collapsed": false
+    },
+    {
+      "id": 30,
+      "type": "timeseries",
+      "title": "GraphQL request rate",
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 43 },
+      "fieldConfig": { "defaults": { "unit": "reqps", "custom": { "drawStyle": "line", "fillOpacity": 20 } } },
+      "targets": [{ "expr": "rate(http_requests_received_total{job=\"graphql-gateway\"}[5m])", "legendFormat": "{{code}} {{method}}", "refId": "A" }]
+    },
+    {
+      "id": 31,
+      "type": "timeseries",
+      "title": "GraphQL request duration (p95)",
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 43 },
+      "fieldConfig": { "defaults": { "unit": "s", "custom": { "drawStyle": "line" } } },
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job=\"graphql-gateway\"}[5m])) by (le))", "legendFormat": "p95", "refId": "A" }]
     }
   ]
 }
